@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import app from '../cms/extensions/preview.ts'
 import { memoryD1 } from './support/sqlite.ts'
 import { midnight } from '../cms/extensions/preview-config.ts'
+import { ASSETS } from '../frontend/generated.ts'
 
 const solve = (question: string) => String(question.match(/\d+/g)!.map(Number).reduce((a, b) => a + b, 0))
 
@@ -20,6 +21,8 @@ test('체험판: 참석 여부·방명록 접수, 읽기 전용 관리자, 자�
     cookie = login.headers.get('set-cookie')!.split(';')[0]
     assert.equal((sqlite.prepare('SELECT role FROM admin_accounts').get() as { role: string }).role, 'viewer')
     assert.equal((await call('/api/admin/modules')).status, 404)
+    // 공개 페이지가 쓰는 사진·음악·스크립트는 체험판에서도 모두 열려야 한다
+    for (const path of Object.keys(ASSETS)) assert.equal((await call(path)).status, 200, path)
 
     const { data } = await (await call('/api/cms/v1/forms/rsvp')).json()
     assert.ok(data.fields.every((field: { type: string }) => field.type === 'select'))

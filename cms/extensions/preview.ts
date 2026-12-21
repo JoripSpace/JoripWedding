@@ -66,7 +66,7 @@ app.get('*', async c => {
         '읽기 전용 계정입니다. 방문자가 보낸 참석 여부와 방명록, 체험 세션은 매일 자정에 삭제됩니다.',
         html`<form method="post" action="/admin"><button class="button full-button" type="submit">체험 관리자로 로그인</button></form>`))
     }
-  } else if (!['/', '/site.css', '/app.js', '/hero.webp', '/g0.webp', '/g1.webp', '/g2.webp', '/g3.webp', '/g4.webp', '/g5.webp',
+  } else if (!['/', '/site.css', '/app.js', '/hero.webp', '/bgm.mp3', '/g0.webp', '/g1.webp', '/g2.webp', '/g3.webp', '/g4.webp', '/g5.webp',
     '/assets/admin.css', '/assets/admin.js', '/assets/admin-speculation-rules.json', '/assets/quill.js',
     '/api/cms/v1/forms/rsvp', '/api/boards/guestbook/captcha'].includes(path)
     && !new RegExp(`^/api/cms/v1/boards/(${boards})/posts(?:/[a-z0-9-]+)?$`).test(path)) return c.notFound()
