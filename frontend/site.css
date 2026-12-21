@@ -12,6 +12,8 @@ ul{padding:0;list-style:none}
 img{display:block;max-width:100%;height:auto}
 .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+aside{background:var(--ink);color:var(--paper);font-size:14px;text-align:center;padding:8px}
+aside a{font-weight:700;text-decoration:underline}
 main{max-width:460px;margin:0 auto;background:var(--paper);min-height:100vh}
 section,footer{padding:64px 28px;border-top:1px solid var(--line);text-align:center}
 h2{font-family:MaruBuri,serif;font-size:22px;font-weight:600;letter-spacing:.02em;margin-bottom:28px}

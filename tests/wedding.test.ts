@@ -62,11 +62,11 @@ test('참석 여부는 암호화되어 저장된다', async () => {
   try {
     const { data } = await (await call('/api/cms/v1/forms/rsvp')).json()
     assert.equal(data.state, 'open')
-    const values = { name: '박하객', side: '신부측', attend: '참석합니다', guests: '2명', meal: '식사합니다' }
+    const values = Object.fromEntries(data.fields.map((field: { key: string; type: string; options: string[] }) => [field.key, field.type === 'select' ? field.options[0] : '박하객']))
     const res = await call('/api/cms/v1/forms/rsvp/submissions', { method: 'POST', headers: { 'Idempotency-Key': createHash('sha256').update('rsvp').digest('hex').slice(0, 32) }, body: JSON.stringify({ version: data.version, consent: true, values }) })
     assert.equal(res.status, 201)
     const row = sqlite.prepare("SELECT payload_cipher FROM form_submissions WHERE form_id='rsvp'").get() as { payload_cipher: string }
-    assert.doesNotMatch(row.payload_cipher, /박하객/)
+    assert.doesNotMatch(row.payload_cipher, /박하객|하객 A|신랑측/)
   } finally { close() }
 })
 
