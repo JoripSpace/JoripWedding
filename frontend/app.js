@@ -346,7 +346,7 @@ async function loadMessages(reset){
    li.append(head,node('p',item.excerpt))
    $('#messages').append(li)
   }
-  if(!$('#messages').childElementCount)$('#messages').append(node('li','첫 번째 축하 메시지를 남겨 주세요.','empty'))
+  if(!$('#messages').childElementCount)$('#messages').append(node('li','축하 메시지를 남겨 주세요.','empty'))
   $('#more').hidden=page>=meta.totalPages
  }catch{$('#messages').replaceChildren(node('li','지금은 축하 메시지를 불러올 수 없습니다.','empty'))}
 }
