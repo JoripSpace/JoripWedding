@@ -10,7 +10,7 @@ import { previewUser, midnight } from './preview-config.ts'
 
 const app = new Hono<AppEnv>()
 const cmsPages = new Set([
-  '/admin', '/admin/dashboard', '/admin/forms', '/admin/forms/rsvp/submissions',
+  '/admin', '/admin/dashboard', '/admin/forms', '/admin/forms/submissions', '/admin/forms/rsvp/submissions',
   '/admin/posts', '/admin/boards', '/admin/comments', '/admin/media',
   '/api/admin/media/policy', '/admin/media/library', '/api/admin/media/library',
 ])
